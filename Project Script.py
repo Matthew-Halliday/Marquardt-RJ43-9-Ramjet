@@ -231,6 +231,7 @@ def simulate_flow(D_combustion=D_inlet, A_shock=A_inlet/A_Astar(M_design)):
     q_air = cp * (T05 - T04)
     m_fuel = (q_air / q_fuel) * mdot1
     A_throat2 = A_star5
+    D_throat2 = 2 * np.sqrt(A_throat2 / np.pi)
 
     # 6 
     T06 = T05
@@ -262,20 +263,20 @@ def simulate_flow(D_combustion=D_inlet, A_shock=A_inlet/A_Astar(M_design)):
     
     #Results
     F_thrust = mdot1*V6 - mdot1*V1
-    return{'Thrust': F_thrust, 'Fuel Mass Flow Rate': m_fuel, 'Exit Diameter': D6, 'Combustion Chamber Temperature': T05, 'Combustion Chamber Pressure': P05}
+    return{'Thrust': F_thrust, 'Fuel Mass Flow Rate': m_fuel, 'Exit Diameter': D6, 'Combustion Chamber Temperature': T05, 'Combustion Chamber Pressure': P05, 'Exit Throat Diameter': D_throat2}
 
 
 
-results = simulate_flow(D_combustion=0.823851106623617, A_shock=0.209422001422582)
-print("\n" + "=" * 60)
-print("SIMULATION RESULTS".center(60))
-print("=" * 60)
+# results = simulate_flow(D_combustion=0.823851106623617, A_shock=0.209422001422582)
+# print("\n" + "=" * 60)
+# print("SIMULATION RESULTS".center(60))
+# print("=" * 60)
 
-for key, value in results.items():
-    print(f"{key:<40} {value:>15.4f}")
+# for key, value in results.items():
+#     print(f"{key:<40} {value:>15.4f}")
 
-print("=" * 60)
-# print(results)
+# print("=" * 60)
+# # print(results)
 
 
 results = simulate_flow(D_combustion=0.82385, A_shock=0.20942)
