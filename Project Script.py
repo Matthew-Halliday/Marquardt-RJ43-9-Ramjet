@@ -239,7 +239,7 @@ def simulate_flow(D_combustion=D_inlet, A_shock=A_inlet/A_Astar(M_design)):
     M6 = find_mach(P0_P, P06/P6)[1]
     T6 = T06 / T0_T(M6)
     A_star6 = A_star5
-    A6 = A_Astar(M6)
+    A6 = A_Astar(M6) * A_star6
     D6 = 2*np.sqrt(A6 / np.pi)
     mdot3 = mdot1 + m_fuel
     V6 = M6*c(T6)
@@ -261,12 +261,12 @@ def simulate_flow(D_combustion=D_inlet, A_shock=A_inlet/A_Astar(M_design)):
 
     
     #Results
-    F_thrust = mdot3*V6 - mdot1*V1
+    F_thrust = mdot1*V6 - mdot1*V1
     return{'Thrust': F_thrust, 'Fuel Mass Flow Rate': m_fuel, 'Exit Diameter': D6, 'Combustion Chamber Temperature': T05, 'Combustion Chamber Pressure': P05}
 
 
 
-results = simulate_flow(D_combustion=0.798851106623617, A_shock=0.200841391120409)
+results = simulate_flow(D_combustion=0.823851106623617, A_shock=0.209422001422582)
 print("\n" + "=" * 60)
 print("SIMULATION RESULTS".center(60))
 print("=" * 60)
@@ -278,7 +278,7 @@ print("=" * 60)
 # print(results)
 
 
-results = simulate_flow(D_combustion=0.8, A_shock=0.2)
+results = simulate_flow(D_combustion=0.82385, A_shock=0.20942)
 print("\n" + "=" * 60)
 print("SIMULATION RESULTS".center(60))
 print("=" * 60)
